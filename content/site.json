@@ -1,0 +1,168 @@
+{
+  "_todo": "FILL THESE IN WHEN READY: meta.orcid (e.g. \"0000-0002-1825-0097\"), meta.mcpUrl (after deploying mcp/ to Cloudflare Workers). Then run: node build.mjs",
+  "meta": {
+    "name": "Ethan Allen Loseke",
+    "givenNames": "Ethan Allen",
+    "familyName": "Loseke",
+    "url": "https://ethanloseke.github.io",
+    "orcid": "",
+    "xHandle": "EthanAllen404",
+    "mcpUrl": "",
+    "description": "Personal website of Ethan Allen Loseke, hand-written onto living paper.",
+    "language": "en"
+  },
+  "agents": {
+    "_note": "AI assistants/search (ChatGPT search, Claude, Perplexity...) may fetch and cite pages. Training crawlers (GPTBot, ClaudeBot, Google-Extended, CCBot...) are blocked unless allowTraining is true.",
+    "allowSearchAndAssistants": true,
+    "allowTraining": false
+  },
+  "software": {
+    "title": "Living Paper",
+    "version": "0.1.0",
+    "released": "2026-12-22",
+    "abstract": "A zero-dependency WebGL2 personal website that renders crinkled construction paper and hand-written marker and ballpoint ink, with plain-text, JSON and MCP interfaces for AI agents.",
+    "repository": "https://github.com/ethanloseke/ethanloseke.github.io",
+    "license": "",
+    "doi": "",
+    "keywords": [
+      "webgl2",
+      "procedural paper",
+      "handwriting synthesis",
+      "personal website",
+      "llms.txt",
+      "model context protocol"
+    ]
+  },
+  "hero": {
+    "headline": "ETHAN ALLEN\nLOSEKE",
+    "intro": "Hand-written onto living paper with zero dependencies. This page is a framed-out home for future projects and notes. Click any drawn box to watch it write out live."
+  },
+  "writingsIntro": "Notes and write-ups. Each has its own page, a markdown version, and a citation.",
+  "navItems": [
+    {
+      "id": "nav-projects",
+      "label": "PROJECTS",
+      "target": "projects"
+    },
+    {
+      "id": "nav-boxes",
+      "label": "NOTES",
+      "target": "dropboxes"
+    },
+    {
+      "id": "nav-math",
+      "label": "MATH",
+      "target": "math"
+    },
+    {
+      "id": "nav-graphs",
+      "label": "PLOTS",
+      "target": "graphs"
+    },
+    {
+      "id": "nav-ink",
+      "label": "SKETCHES",
+      "target": "gallery"
+    },
+    {
+      "id": "nav-links",
+      "label": "LINKS",
+      "target": "links"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "github",
+      "name": "GitHub",
+      "short": "github",
+      "url": "https://github.com/ethanloseke",
+      "handle": "github.com/ethanloseke",
+      "blurb": "Source code for my projects, tools, and experiments."
+    },
+    {
+      "id": "orcid",
+      "name": "ORCID",
+      "short": "orcid",
+      "url": "https://orcid.org/orcid-search/search?searchQuery=Ethan%20Allen%20Loseke",
+      "handle": "orcid.org - researcher iD",
+      "blurb": "My persistent researcher iD that ties all my published work together."
+    },
+    {
+      "id": "zenodo",
+      "name": "Zenodo",
+      "short": "zenodo",
+      "url": "https://zenodo.org/search?q=%22Loseke%22",
+      "handle": "zenodo.org - citable DOIs",
+      "blurb": "Papers, datasets, and software releases archived with permanent DOIs."
+    },
+    {
+      "id": "x",
+      "name": "X",
+      "short": "x",
+      "url": "https://x.com/search?q=%22Ethan%20Allen%20Loseke%22&f=user",
+      "handle": "x.com - short updates",
+      "blurb": "Short updates, quick thoughts, and what I'm building right now."
+    }
+  ],
+  "projectsIntro": "How this site works, plus open slots for future projects.",
+  "projects": [
+    {
+      "num": "01",
+      "title": "LIVING PAPER",
+      "blurb": "This site. A zero-dependency WebGL2 renderer that simulates crinkled construction paper, marker soak, and ballpoint deboss - then writes every page out by hand.",
+      "tags": "webgl2 · glsl · canvas",
+      "url": "writings/living-paper-renderer/",
+      "cta": "how it works →"
+    },
+    {
+      "num": "02",
+      "title": "OPEN SLOT",
+      "blurb": "Nothing posted yet — waiting for the first project write-up.",
+      "tags": "coming soon",
+      "url": ""
+    },
+    {
+      "num": "03",
+      "title": "OPEN SLOT",
+      "blurb": "Nothing posted yet — waiting for future tools or notes.",
+      "tags": "coming soon",
+      "url": ""
+    },
+    {
+      "num": "04",
+      "title": "NEXT PROJECT",
+      "blurb": "Coming soon - a card waiting for the next thing I ship.",
+      "tags": "in progress",
+      "url": ""
+    }
+  ],
+  "linksIntro": "Code lives on GitHub. Papers and datasets get a permanent DOI on Zenodo, and my ORCID iD ties all of my published work together.",
+  "footerTitle": "ETHAN ALLEN LOSEKE  ·  2026",
+  "footerNote": "Hand-written in WebGL2 + GLSL 300 with zero dependencies.",
+  "accordions": [
+    {
+      "id": "acc-physics",
+      "num": "01",
+      "title": "HOW THIS PAPER ENGINE WORKS",
+      "hint": "click to write & diagram",
+      "bodyText": "Every scroll reveals continuous fibrous cellulose relief lit by Oren-Nayar diffuse shading. Permanent marker uses Kubelka-Munk absorption while ballpoint strokes physically deboss the paper normal field.",
+      "diagram": "ridge"
+    },
+    {
+      "id": "acc-derivation",
+      "num": "02",
+      "title": "DERIVATION: LOBKOVSKY RIDGE & ELASTICA",
+      "hint": "click to write out proof",
+      "bodyText": "Balancing in-plane stretching against bending energy in a sheet of thickness h yields a smooth rounded crease radius instead of a sharp mathematical fold:",
+      "diagram": "proof"
+    },
+    {
+      "id": "acc-telemetry",
+      "num": "03",
+      "title": "EXPERIMENT LOG: LOGARITHMIC RELAXATION",
+      "hint": "click to plot live data",
+      "bodyText": "Measured dihedral angle relaxation over 100 minutes after unfolding thick 220gsm kraft stock. Error bars mark three trial sheets:",
+      "diagram": "miniplot"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: https:; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>How the Living Paper renderer works · Ethan Allen Loseke</title>
+  <meta name="description" content="A short tour of the zero-dependency WebGL2 renderer behind this site - procedural crinkled paper, physically motivated marker and ballpoint ink, and handwriting compiled into pen strokes that draw themselves in real time." />
+  <meta name="author" content="Ethan Allen Loseke" />
+  <link rel="canonical" href="https://ethanloseke.github.io/writings/living-paper-renderer/" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How the Living Paper renderer works · Ethan Allen Loseke" />
+  <meta property="og:description" content="A short tour of the zero-dependency WebGL2 renderer behind this site - procedural crinkled paper, physically motivated marker and ballpoint ink, and handwriting compiled into pen strokes that draw themselves in real time." />
+  <link rel="alternate" type="text/markdown" href="../living-paper-renderer.md" />
+  <meta name="citation_title" content="How the Living Paper renderer works" />
+  <meta name="citation_author" content="Loseke, Ethan Allen" />
+  <meta name="citation_publication_date" content="2026/12/22" />
+  <meta name="citation_abstract_html_url" content="https://ethanloseke.github.io/writings/living-paper-renderer/" />
+  <meta name="citation_keywords" content="webgl2" />
+  <meta name="citation_keywords" content="procedural textures" />
+  <meta name="citation_keywords" content="handwriting synthesis" />
+  <meta name="citation_keywords" content="rendering" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "How the Living Paper renderer works",
+  "name": "How the Living Paper renderer works",
+  "description": "A short tour of the zero-dependency WebGL2 renderer behind this site - procedural crinkled paper, physically motivated marker and ballpoint ink, and handwriting compiled into pen strokes that draw themselves in real time.",
+  "datePublished": "2026-12-22",
+  "keywords": [
+    "webgl2",
+    "procedural textures",
+    "handwriting synthesis",
+    "rendering"
+  ],
+  "url": "https://ethanloseke.github.io/writings/living-paper-renderer/",
+  "author": {
+    "@type": "Person",
+    "name": "Ethan Allen Loseke"
+  }
+}
+  </script>
+  <style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{background:radial-gradient(ellipse at 38% 22%,#d6bd96 0%,#c3a57c 50%,#a58a64 100%) fixed;color:#2a231a}
+  body{margin:0;font:18px/1.65 Georgia,"Iowan Old Style","Times New Roman",serif;-webkit-font-smoothing:antialiased}
+  main{max-width:700px;margin:0 auto;padding:56px 24px 80px}
+  nav{font:13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;margin-bottom:40px;display:flex;gap:18px;flex-wrap:wrap}
+  nav a{color:#3a4559;text-decoration:none;border-bottom:1px solid rgba(58,69,89,.35)}
+  h1{font-size:2.1em;line-height:1.15;margin:0 0 .35em;letter-spacing:-.01em}
+  h2,h3,h4{line-height:1.25;margin:1.8em 0 .5em}
+  .meta{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#5b4a36;margin-bottom:1.6em}
+  .summary{font-size:1.08em;font-style:italic;color:#3d3226;border-left:3px solid #9c2620;padding-left:16px;margin:0 0 2em}
+  a{color:#7a1f19}
+  pre{background:rgba(255,250,240,.45);border:1px solid rgba(60,40,20,.18);border-radius:6px;padding:14px 16px;overflow:auto;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+  code{font:.88em ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(255,250,240,.4);padding:1px 4px;border-radius:3px}
+  pre code{background:none;padding:0}
+  blockquote{margin:1.2em 0;padding-left:16px;border-left:3px solid rgba(60,40,20,.3);color:#4a3d2e}
+  img{max-width:100%;height:auto;border-radius:4px}
+  hr{border:none;border-top:1px solid rgba(60,40,20,.25);margin:2.4em 0}
+  .cite{margin-top:3em;padding-top:1.4em;border-top:1px dashed rgba(60,40,20,.35)}
+  .tbl-wrap{overflow-x:auto;margin:1.4em 0}
+  table{width:100%;border-collapse:collapse;font:14px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace}
+  th,td{padding:8px 10px;border-bottom:1px solid rgba(60,40,20,.22);text-align:left;vertical-align:top}
+  th{border-bottom:2px solid rgba(60,40,20,.45);color:#3a4559}
+  .cite h2{font-size:1em;margin-top:0;text-transform:uppercase;letter-spacing:.08em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  figure{margin:1.8em 0;padding:14px;background:rgba(255,252,244,.65);border:1px solid rgba(60,40,20,.22);border-radius:6px}
+  figure img{display:block;width:100%;height:auto;border-radius:3px}
+  figcaption{margin-top:8px;font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;color:#5b4a36}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 1.8em}
+  .btn{display:inline-block;padding:7px 14px;font:13px ui-monospace,SFMono-Regular,Menlo,monospace;text-decoration:none;border:1.5px solid #2a3a58;color:#2a3a58;border-radius:4px;background:rgba(255,252,244,.5)}
+  .btn.primary{border-color:#8a1f1a;color:#8a1f1a;font-weight:600}
+  .tags{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;color:#5b4a36}
+  ul.list{list-style:none;padding:0} ul.list li{margin:0 0 1.8em}
+  ul.list h2{margin:0 0 .2em;font-size:1.3em}
+  footer{margin-top:4em;font:13px ui-monospace,SFMono-Regular,Menlo,monospace;color:#5b4a36}
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="../../">← Ethan Allen Loseke</a><a href="../">All writing</a><a href="../living-paper-renderer.md">Markdown</a></nav>
+  <article>
+    <h1>How the Living Paper renderer works</h1>
+    <p class="meta"><time datetime="2026-12-22">2026-12-22</time> · Note</p>
+    <div class="btn-row"><a class="btn" href="../living-paper-renderer.md">Raw Markdown</a><a class="btn" href="#cite">Cite / BibTeX</a></div>
+    <p class="summary">A short tour of the zero-dependency WebGL2 renderer behind this site - procedural crinkled paper, physically motivated marker and ballpoint ink, and handwriting compiled into pen strokes that draw themselves in real time.</p>
+    <p>This site is a single HTML file with no libraries. Everything you see on the human version - the paper, the creases, the ink - is generated in your browser when the page loads.</p>
+<h3 id="the-paper">The paper</h3>
+<p>The sheet starts as a height field. Broad sine waves and fractal noise give it the gentle cockle of real construction paper, then a handful of folds are added using a rounded-ridge crease profile, so creases soften into flat facets instead of forming sharp mathematical lines. A layer of pressed cellulose fibres and felt &quot;tooth&quot; sits on top.</p>
+<p>From that height field the renderer derives a normal map, a crease-wear map and a small in-plane warp, so ink appears to ride over the bumps instead of floating above them. The heavy per-pixel work is split across several CPU cores with Web Workers.</p>
+<h3 id="the-ink">The ink</h3>
+<p>Two kinds of ink are modelled:</p>
+<ul><li><strong>Permanent marker</strong> soaks into the fibres. Each stroke carries a varying ink load, pools where the nib lingers, and lightens as the felt tip lifts off the paper.</li><li><strong>Ballpoint pen</strong> sits on top and slightly presses into the sheet, so a raking light catches the groove.</li></ul>
+<p>The fragment shader lights the result with a matte, rough diffuse model and a moving desk lamp that follows your cursor.</p>
+<h3 id="the-handwriting">The handwriting</h3>
+<p>Every heading and paragraph is laid out from hand-designed single-stroke letterforms, with alternate shapes for common letters. Variation lives at the level of the line and the word - a consistent slant and size that drift slowly - so it reads like a practiced hand rather than random jitter. The strokes are then drawn incrementally, which is why the page writes itself out as you scroll.</p>
+<h3 id="for-agents">For agents</h3>
+<p>The canvas is unreadable to most software, so the same content is published as plain HTML, markdown (<code>llms.txt</code>, <code>llms-full.txt</code>, one <code>.md</code> per writing), structured JSON, and an MCP server with search and citation tools.</p>
+    <p class="tags">webgl2 · procedural textures · handwriting synthesis · rendering</p>
+  </article>
+  <section class="cite" id="cite">
+    <h2>Cite this</h2>
+    <p>Loseke, E. A. (2026). How the Living Paper renderer works. https://ethanloseke.github.io/writings/living-paper-renderer/</p>
+    <pre><code>@misc{loseke2026how,
+  author    = {Loseke, Ethan Allen},
+  title     = {{How the Living Paper renderer works}},
+  year      = {2026},
+  month     = {12},
+  url       = {https://ethanloseke.github.io/writings/living-paper-renderer/},
+  note      = {Note}
+}</code></pre>
+  </section>
+  <footer>ETHAN ALLEN LOSEKE  ·  2026</footer>
+</main>
+</body>
+</html>

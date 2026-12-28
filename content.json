@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "updated": "2026-12-28",
+  "person": {
+    "name": "Ethan Allen Loseke",
+    "givenNames": "Ethan Allen",
+    "familyName": "Loseke",
+    "orcid": null,
+    "url": "https://ethanloseke.github.io",
+    "description": "Personal website of Ethan Allen Loseke, hand-written onto living paper.",
+    "profiles": [
+      {
+        "id": "github",
+        "name": "GitHub",
+        "url": "https://github.com/ethanloseke",
+        "blurb": "Source code for my projects, tools, and experiments."
+      },
+      {
+        "id": "orcid",
+        "name": "ORCID",
+        "url": "https://orcid.org/orcid-search/search?searchQuery=Ethan%20Allen%20Loseke",
+        "blurb": "My persistent researcher iD that ties all my published work together."
+      },
+      {
+        "id": "zenodo",
+        "name": "Zenodo",
+        "url": "https://zenodo.org/search?q=%22Loseke%22",
+        "blurb": "Papers, datasets, and software releases archived with permanent DOIs."
+      },
+      {
+        "id": "x",
+        "name": "X",
+        "url": "https://x.com/EthanAllen404",
+        "blurb": "Short updates, quick thoughts, and what I'm building right now."
+      }
+    ]
+  },
+  "intro": "Hand-written onto living paper with zero dependencies. This page is a framed-out home for future projects and notes. Click any drawn box to watch it write out live.",
+  "mcp": null,
+  "projects": [
+    {
+      "id": "living-paper",
+      "order": "01",
+      "title": "Living Paper",
+      "summary": "This site. A zero-dependency WebGL2 renderer that simulates crinkled construction paper, marker soak, and ballpoint deboss - then writes every page out by hand.",
+      "tags": [
+        "webgl2",
+        "glsl",
+        "canvas"
+      ],
+      "url": "writings/living-paper-renderer/"
+    },
+    {
+      "id": "open-slot",
+      "order": "02",
+      "title": "Open Slot",
+      "summary": "Nothing posted yet — waiting for the first project write-up.",
+      "tags": [
+        "coming soon"
+      ],
+      "url": null
+    },
+    {
+      "id": "open-slot",
+      "order": "03",
+      "title": "Open Slot",
+      "summary": "Nothing posted yet — waiting for future tools or notes.",
+      "tags": [
+        "coming soon"
+      ],
+      "url": null
+    },
+    {
+      "id": "next-project",
+      "order": "04",
+      "title": "Next Project",
+      "summary": "Coming soon - a card waiting for the next thing I ship.",
+      "tags": [
+        "in progress"
+      ],
+      "url": null
+    }
+  ],
+  "writings": [
+    {
+      "id": "living-paper-renderer",
+      "title": "How the Living Paper renderer works",
+      "date": "2026-12-22",
+      "type": "note",
+      "tags": [
+        "webgl2",
+        "procedural textures",
+        "handwriting synthesis",
+        "rendering"
+      ],
+      "doi": null,
+      "url": null,
+      "page": "https://ethanloseke.github.io/writings/living-paper-renderer/",
+      "markdown": "https://ethanloseke.github.io/writings/living-paper-renderer.md",
+      "summary": "A short tour of the zero-dependency WebGL2 renderer behind this site - procedural crinkled paper, physically motivated marker and ballpoint ink, and handwriting compiled into pen strokes that draw themselves in real time.",
+      "citation": {
+        "bibtex": "@misc{loseke2026how,\n  author    = {Loseke, Ethan Allen},\n  title     = {{How the Living Paper renderer works}},\n  year      = {2026},\n  month     = {12},\n  url       = {https://ethanloseke.github.io/writings/living-paper-renderer/},\n  note      = {Note}\n}",
+        "apa": "Loseke, E. A. (2026). How the Living Paper renderer works. https://ethanloseke.github.io/writings/living-paper-renderer/"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "acc-physics",
+      "title": "How This Paper Engine Works",
+      "body": "Every scroll reveals continuous fibrous cellulose relief lit by Oren-Nayar diffuse shading. Permanent marker uses Kubelka-Munk absorption while ballpoint strokes physically deboss the paper normal field."
+    },
+    {
+      "id": "acc-derivation",
+      "title": "Derivation: Lobkovsky Ridge & Elastica",
+      "body": "Balancing in-plane stretching against bending energy in a sheet of thickness h yields a smooth rounded crease radius instead of a sharp mathematical fold:"
+    },
+    {
+      "id": "acc-telemetry",
+      "title": "Experiment Log: Logarithmic Relaxation",
+      "body": "Measured dihedral angle relaxation over 100 minutes after unfolding thick 220gsm kraft stock. Error bars mark three trial sheets:"
+    }
+  ],
+  "citation": {
+    "bibtex": "@software{loseke_living_paper,\n  author    = {Loseke, Ethan Allen},\n  title     = {{Living Paper}},\n  year      = {2026},\n  version   = {0.1.0},\n  url       = {https://github.com/ethanloseke/ethanloseke.github.io}\n}",
+    "apa": "Loseke, E. A. (2026). Living Paper (Version 0.1.0) [Computer software]. https://github.com/ethanloseke/ethanloseke.github.io"
+  }
+}

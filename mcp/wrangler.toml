@@ -1,0 +1,7 @@
+name = "ethan-loseke-mcp"
+main = "worker.js"
+compatibility_date = "2025-06-01"
+
+# After deploying, your endpoint is https://ethan-loseke-mcp.<your-subdomain>.workers.dev/mcp
+# To serve it from your own domain instead, uncomment and edit:
+# routes = [{ pattern = "mcp.yourdomain.com", custom_domain = true }]

@@ -1,0 +1,51 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build static & agent artifacts
+        run: node build.mjs
+      - name: Test MCP worker bundle
+        run: node mcp/test.mjs
+      - name: Stage public site only (excludes content/, build.mjs, mcp/)
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp index.html 404.html llms.txt llms-full.txt content.json robots.txt CITATION.cff .nojekyll _site/
+          if [ -f sitemap.xml ]; then cp sitemap.xml _site/; fi
+          if [ -d assets ]; then cp -R assets _site/; fi
+          if [ -d files ]; then cp -R files _site/; fi
+          if [ -d writings ]; then cp -R writings _site/; fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
